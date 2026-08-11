@@ -85,7 +85,7 @@ textarea{width:100%;height:70px;background:var(--panel2);border:1px solid var(--
 </style></head><body><div class="wrap">
 <header>
  <div>
-  <h1>Pour Decisions &mdash; Draft Board</h1>
+  <h1>Pour Decisions Draft Board</h1>
   <div class="sub">10-team &middot; Full PPR &middot; Snake &middot; <b style="color:#22c55e">You pick 8th</b> &middot; QB/RB/RB/WR/WR/TE/FLEX/DST/K + 7 bench &middot; Tue Aug 11, 6:00 PM</div>
  </div>
  <div class="picks" id="picks"></div>
@@ -98,7 +98,7 @@ textarea{width:100%;height:70px;background:var(--panel2);border:1px solid var(--
 
 <div id="tab-board">
 <div class="banner" id="banner"></div>
-<div class="note">Early rounds are efficiently priced, so <b>CAUTION</b> in the first two rounds means "fine pick, no bargain" &mdash; not "avoid." From round 3 on, the green badges are where you actually gain ground.</div>
+<div class="note">Early rounds are efficiently priced, so <b>CAUTION</b> in the first two rounds means "fine pick, no bargain," not "avoid." From round 3 on, the green badges are where you actually gain ground.</div>
 <div class="grid">
  <div class="card">
   <div class="ctrl">
@@ -178,8 +178,8 @@ function drawBanner(){
  const steal=open.find(p=>p.a<pk-1);
  const b=open.find(p=>p.a>=pk-1);
  let h='';
- if(steal) h+=`<b>&#9889; ${steal.n} is still on the board &mdash; take him</b> <span>${steal.p} &middot; ADP ${steal.a}, and you are on the clock at ${pk}. ${steal.no}</span>`;
- else if(b) h+=`<b>Round ${S.cur+1}, pick ${pk} &mdash; take ${b.n}</b> <span>${b.p} &middot; ADP ${b.a} &middot; ${b.no}</span>`;
+ if(steal) h+=`<b>${steal.n} is still on the board, take him</b> <span>${steal.p} &middot; ADP ${steal.a}, and you are on the clock at ${pk}. ${steal.no}</span>`;
+ else if(b) h+=`<b>Round ${S.cur+1}, pick ${pk}: take ${b.n}</b> <span>${b.p} &middot; ADP ${b.a} &middot; ${b.no}</span>`;
  else h+=`<b>Round ${S.cur+1}, pick ${pk}</b> <span>Board is thin. Take the best name left.</span>`;
  $('#banner').innerHTML=h;
 }
@@ -200,7 +200,7 @@ function drawList(){
  let h='',lt=null;
  ps.forEach(p=>{
   if(p.ti!==lt){lt=p.ti;
-   h+=`<div class="tierhd">${p.ti===99?'Kickers &amp; Defenses &mdash; last two rounds':'Tier '+p.ti}<span></span></div>`;}
+   h+=`<div class="tierhd">${p.ti===99?'Kickers and Defenses, last two rounds':'Tier '+p.ti}<span></span></div>`;}
   const d=p.a-p.r, dc=d>=8?'up':(d<=-8?'dn':'fl'), ds=d>0?'+'+d:''+d;
   h+=`<div class="row ${S.mine[p.n]?'mine':''} ${S.gone[p.n]?'gone':''}" data-n="${p.n.replace(/"/g,'&quot;')}">
    <div class="rk">${p.r}</div><div class="pos ${p.p}">${p.p}</div>
@@ -228,7 +228,7 @@ function drawRoster(){
  SLOTS.forEach((s,i)=>{ if(s[1])return;
   const c=mine.find(p=>!used.has(p.n)); if(c){used.add(c.n);fill[i]=c;}});
  $('#roster').innerHTML=SLOTS.map((s,i)=>{const p=fill[i];
-  return `<div class="slot ${p?'full':''}"><span class="lb">${s[0]}</span><span class="pn ${p?'':'empty'}">${p?p.n+' <span style="color:#8b95a8;font-weight:600;font-size:10px">'+p.p+'</span>':'&mdash;'}</span></div>`;}).join('');
+  return `<div class="slot ${p?'full':''}"><span class="lb">${s[0]}</span><span class="pn ${p?'':'empty'}">${p?p.n+' <span style="color:#8b95a8;font-weight:600;font-size:10px">'+p.p+'</span>':'-'}</span></div>`;}).join('');
 }
 function bestAvail(n){return PLAYERS.filter(p=>!S.gone[p.n]&&!S.mine[p.n]&&p.p!=='K'&&p.p!=='DST').slice(0,n);}
 function lik(adp,pk){const d=adp-pk;return d<-1?['gone','LIKELY GONE']:(d<7?['flip','COIN FLIP']:['there','SHOULD BE THERE']);}
@@ -248,7 +248,7 @@ function drawPlan(){
  $('#planbox').innerHTML=PLAN.map((pl,i)=>{
   const taken=PLAYERS.filter(p=>S.mine[p.n]);
   return `<div class="pcard ${i===S.cur?'now':''}">
-  <h3>Round ${pl.round} &mdash; overall pick ${pl.pick}</h3>
+  <h3>Round ${pl.round}, overall pick ${pl.pick}</h3>
   <div class="pl">${i===S.cur?'&#9654; You are here':(i<S.cur?'Done':'Upcoming')}</div>
   ${pl.cands.filter(c=>!S.gone[c.name]).slice(0,6).map(c=>
    `<div class="cand"><span class="pos ${c.pos}" style="width:26px">${c.pos}</span><span class="cn">${c.name}</span>
